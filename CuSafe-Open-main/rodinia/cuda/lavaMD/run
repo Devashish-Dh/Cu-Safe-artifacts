@@ -1,0 +1,2 @@
+./lavaMD -boxes1d 100
+compute-sanitizer ./lavaMD -boxes1d 100

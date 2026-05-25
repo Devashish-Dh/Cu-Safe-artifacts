@@ -1,0 +1,147 @@
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only main.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o main.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 main.dev.ll -o main.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin main.ptx -o main.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o main.fatbin main.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ main.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang main.fatbin \
+	-g -c -no-pie -o main.host.o
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only dwt.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o dwt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt.dev.ll -o dwt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt.ptx -o dwt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt.fatbin dwt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt.fatbin \
+	-g -c -no-pie -o dwt.host.o
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only components.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o components.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 components.dev.ll -o components.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin components.ptx -o components.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o components.fatbin components.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ components.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang components.fatbin \
+	-g -c -no-pie -o components.host.o
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only dwt_cuda/fdwt53.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o dwt_cuda/fdwt53.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/fdwt53.dev.ll -o dwt_cuda/fdwt53.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/fdwt53.ptx -o dwt_cuda/fdwt53.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/fdwt53.fatbin dwt_cuda/fdwt53.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/fdwt53.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/fdwt53.fatbin \
+	-g -c -no-pie -o dwt_cuda/fdwt53.host.o
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only dwt_cuda/fdwt97.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o dwt_cuda/fdwt97.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/fdwt97.dev.ll -o dwt_cuda/fdwt97.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/fdwt97.ptx -o dwt_cuda/fdwt97.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/fdwt97.fatbin dwt_cuda/fdwt97.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/fdwt97.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/fdwt97.fatbin \
+	-g -c -no-pie -o dwt_cuda/fdwt97.host.o
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only dwt_cuda/common.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o dwt_cuda/common.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/common.dev.ll -o dwt_cuda/common.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/common.ptx -o dwt_cuda/common.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/common.fatbin dwt_cuda/common.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/common.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/common.fatbin \
+	-g -c -no-pie -o dwt_cuda/common.host.o
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only dwt_cuda/rdwt97.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o dwt_cuda/rdwt97.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/rdwt97.dev.ll -o dwt_cuda/rdwt97.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/rdwt97.ptx -o dwt_cuda/rdwt97.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/rdwt97.fatbin dwt_cuda/rdwt97.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/rdwt97.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/rdwt97.fatbin \
+	-g -c -no-pie -o dwt_cuda/rdwt97.host.o
+/home/john/llvm-project/output/bin//clang++ -O2 -g -x cuda --cuda-device-only dwt_cuda/rdwt53.cu \
+								--cuda-gpu-arch=sm_120 \
+								-S -emit-llvm \
+								-o dwt_cuda/rdwt53.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/rdwt53.dev.ll -o dwt_cuda/rdwt53.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/rdwt53.ptx -o dwt_cuda/rdwt53.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/rdwt53.fatbin dwt_cuda/rdwt53.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/rdwt53.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/rdwt53.fatbin \
+	-g -c -no-pie -o dwt_cuda/rdwt53.host.o
+nvcc -o dwt2d main.host.o dwt.host.o components.host.o dwt_cuda/fdwt53.host.o dwt_cuda/fdwt97.host.o dwt_cuda/common.host.o dwt_cuda/rdwt97.host.o dwt_cuda/rdwt53.host.o -lm -ccbin=/home/john/llvm-project/output/bin//clang++ -gencode arch=compute_120,code=sm_120 -lcuda -lcudart -lcudadevrt -lcudart_static -Xlinker -no-pie -allow-unsupported-compiler -lcublas
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" main.dev.ll -o main-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 main-opt.dev.ll -o main-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin main-opt.ptx -o main-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o main-opt.fatbin main-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ main.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang main-opt.fatbin \
+	-g -c -no-pie -o main-opt.host.o
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" dwt.dev.ll -o dwt-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt-opt.dev.ll -o dwt-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt-opt.ptx -o dwt-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt-opt.fatbin dwt-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt-opt.fatbin \
+	-g -c -no-pie -o dwt-opt.host.o
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" components.dev.ll -o components-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 components-opt.dev.ll -o components-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin components-opt.ptx -o components-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o components-opt.fatbin components-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ components.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang components-opt.fatbin \
+	-g -c -no-pie -o components-opt.host.o
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" dwt_cuda/fdwt53.dev.ll -o dwt_cuda/fdwt53-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/fdwt53-opt.dev.ll -o dwt_cuda/fdwt53-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/fdwt53-opt.ptx -o dwt_cuda/fdwt53-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/fdwt53-opt.fatbin dwt_cuda/fdwt53-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/fdwt53.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/fdwt53-opt.fatbin \
+	-g -c -no-pie -o dwt_cuda/fdwt53-opt.host.o
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" dwt_cuda/fdwt97.dev.ll -o dwt_cuda/fdwt97-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/fdwt97-opt.dev.ll -o dwt_cuda/fdwt97-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/fdwt97-opt.ptx -o dwt_cuda/fdwt97-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/fdwt97-opt.fatbin dwt_cuda/fdwt97-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/fdwt97.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/fdwt97-opt.fatbin \
+	-g -c -no-pie -o dwt_cuda/fdwt97-opt.host.o
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" dwt_cuda/common.dev.ll -o dwt_cuda/common-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/common-opt.dev.ll -o dwt_cuda/common-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/common-opt.ptx -o dwt_cuda/common-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/common-opt.fatbin dwt_cuda/common-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/common.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/common-opt.fatbin \
+	-g -c -no-pie -o dwt_cuda/common-opt.host.o
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" dwt_cuda/rdwt97.dev.ll -o dwt_cuda/rdwt97-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/rdwt97-opt.dev.ll -o dwt_cuda/rdwt97-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/rdwt97-opt.ptx -o dwt_cuda/rdwt97-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/rdwt97-opt.fatbin dwt_cuda/rdwt97-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/rdwt97.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/rdwt97-opt.fatbin \
+	-g -c -no-pie -o dwt_cuda/rdwt97-opt.host.o
+/home/john/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+-p="cusan-module" dwt_cuda/rdwt53.dev.ll -o dwt_cuda/rdwt53-opt.dev.ll
+/home/john/llvm-project/output/bin//llc -march=nvptx64  -mattr=+ptx64 dwt_cuda/rdwt53-opt.dev.ll -o dwt_cuda/rdwt53-opt.ptx
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -arch=sm_120 -cubin dwt_cuda/rdwt53-opt.ptx -o dwt_cuda/rdwt53-opt.cubin -gencode arch=compute_120,code=sm_120
+nvcc -ccbin=/home/john/llvm-project/output/bin//clang++ -o dwt_cuda/rdwt53-opt.fatbin dwt_cuda/rdwt53-opt.cubin -arch=sm_120 -gencode arch=compute_120,code=sm_120 --fatbin
+/home/john/llvm-project/output/bin//clang++ dwt_cuda/rdwt53.cu --cuda-host-only \
+	-Xclang -fcuda-include-gpubinary -Xclang dwt_cuda/rdwt53-opt.fatbin \
+	-g -c -no-pie -o dwt_cuda/rdwt53-opt.host.o
+nvcc -o dwt2d-opt main-opt.host.o dwt-opt.host.o components-opt.host.o dwt_cuda/fdwt53-opt.host.o dwt_cuda/fdwt97-opt.host.o dwt_cuda/common-opt.host.o dwt_cuda/rdwt97-opt.host.o dwt_cuda/rdwt53-opt.host.o -lm -ccbin=/home/john/llvm-project/output/bin//clang++ -gencode arch=compute_120,code=sm_120 -lcuda -lcudart -lcudadevrt -lcudart_static -Xlinker -no-pie -allow-unsupported-compiler -lcublas
+rm dwt-opt.cubin components-opt.cubin dwt_cuda/rdwt53-opt.fatbin main-opt.fatbin components-opt.fatbin dwt_cuda/rdwt97-opt.cubin dwt-opt.fatbin dwt_cuda/fdwt53-opt.fatbin dwt_cuda/fdwt97-opt.cubin main-opt.cubin dwt_cuda/common-opt.fatbin dwt_cuda/rdwt97-opt.fatbin dwt_cuda/fdwt97-opt.fatbin dwt_cuda/common-opt.cubin dwt_cuda/rdwt53-opt.cubin dwt_cuda/fdwt53-opt.cubin

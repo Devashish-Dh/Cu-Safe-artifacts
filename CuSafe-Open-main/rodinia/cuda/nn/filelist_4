@@ -1,0 +1,10 @@
+../../data/nn/inputGen/cane64k.db
+../../data/nn/inputGen/cane128k.db
+../../data/nn/inputGen/cane256k.db
+../../data/nn/inputGen/cane512k.db
+../../data/nn/inputGen/cane1024k.db
+../../data/nn/inputGen/cane2048k.db
+../../data/nn/inputGen/cane4096k.db
+../../data/nn/inputGen/cane8192k.db
+../../data/nn/inputGen/cane16384k.db
+../../data/nn/inputGen/cane32768k.db

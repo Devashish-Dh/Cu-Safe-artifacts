@@ -1,0 +1,2 @@
+./gaussian -s 1024
+compute-sanitizer ./gaussian -s 1024

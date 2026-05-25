@@ -1,0 +1,5 @@
+#!/bin/zsh
+./b+tree file ../../data/b+tree/mil.txt command ../../data/b+tree/command.txt
+compute-sanitizer ./b+tree file ../../data/b+tree/mil.txt command ../../data/b+tree/command.txt
+export LD_PRELOAD=/home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so 
+./b+tree-opt file ../../data/b+tree/mil.txt command ../../data/b+tree/command.txt

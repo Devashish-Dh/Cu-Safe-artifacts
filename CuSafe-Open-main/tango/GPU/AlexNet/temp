@@ -1,0 +1,34 @@
+/home/john/data/llvm-project/output/bin//clang++ -g -x cuda alexnet_host.cu --cuda-device-only \
+    --cuda-gpu-arch=sm_120 -S -emit-llvm -o alexnet_host-sm_120.ll
+/home/john/data/llvm-project/output/bin//llc -march=nvptx64 -mcpu=sm_120 -mattr=+ptx64 \
+    alexnet_host-sm_120.ll -o alexnet_host.ptx
+ptxas -m64 --gpu-name=sm_120 alexnet_host.ptx -o alexnet_host.ptx.o
+fatbinary --64 --create alexnet_host.fatbin \
+    --image=profile=sm_120,file=alexnet_host.ptx.o \
+    --image=profile=compute_120,file=alexnet_host.ptx -link
+/home/john/data/llvm-project/output/bin//clang++ alexnet_host.cu --cuda-host-only \
+    -Xclang -fcuda-include-gpubinary -Xclang alexnet_host.fatbin \
+    -S -g -c -emit-llvm -no-pie 
+/home/john/data/llvm-project/output/bin//llc alexnet_host.ll -o alexnet_host.s
+/home/john/data/llvm-project/output/bin//clang++ -c alexnet_host.s -o alexnet_host.o -no-pie 
+nvcc alexnet_host.fatbin -gencode arch=compute_120,code=sm_120 \
+    -dlink -o alexnet_host_dlink.o -lcuda -lcudart -lcudadevrt -lcudart_static -Xlinker -no-pie 
+nvcc -ccbin=/home/john/data/llvm-project/output/bin//clang++ -gencode arch=compute_120,code=sm_120 \
+    -o alexnet_host alexnet_host.o alexnet_host_dlink.o -lcuda -lcudart -lcudadevrt -lcudart_static -Xlinker -no-pie 
+/home/john/data/llvm-project/output/bin//opt -load-pass-plugin /home/john/nvidia/CuSan/build/cusan_pass/libCuSanPass.so -S \
+	-p="cusan-module" ./alexnet_host-sm_120.ll -o ./alexnet_host-sm_120-opt.ll
+/home/john/data/llvm-project/output/bin//llc -march=nvptx64 -mcpu=sm_120 -mattr=+ptx64 \
+    alexnet_host-sm_120-opt.ll -o alexnet_host-opt.ptx
+ptxas -m64 --gpu-name=sm_120 alexnet_host-opt.ptx -o alexnet_host-opt.ptx.o
+fatbinary --64 --create alexnet_host-opt.fatbin \
+    --image=profile=sm_120,file=alexnet_host-opt.ptx.o \
+    --image=profile=compute_120,file=alexnet_host-opt.ptx -link
+/home/john/data/llvm-project/output/bin//clang++ alexnet_host.cu --cuda-host-only \
+    -Xclang -fcuda-include-gpubinary -Xclang alexnet_host-opt.fatbin \
+    -S -c -emit-llvm -no-pie  -o alexnet_host-opt.ll
+/home/john/data/llvm-project/output/bin//llc alexnet_host-opt.ll -o alexnet_host-opt.s
+/home/john/data/llvm-project/output/bin//clang++ -c alexnet_host-opt.s -o alexnet_host-opt.o -no-pie 
+nvcc alexnet_host-opt.fatbin -gencode arch=compute_120,code=sm_120 \
+    -dlink -o alexnet_host_dlink-opt.o -lcuda -lcudart -lcudadevrt -lcudart_static -Xlinker -no-pie 
+nvcc -ccbin=/home/john/data/llvm-project/output/bin//clang++ -gencode arch=compute_120,code=sm_120 \
+    -o alexnet_host-opt alexnet_host-opt.o alexnet_host_dlink-opt.o -lcuda -lcudart -lcudadevrt -lcudart_static -Xlinker -no-pie 
